@@ -1,4 +1,4 @@
-> [下载 0.6.5 模组 JAR](https://github.com/yuri368/Plants-and-Zombies-Forge-1.20.1/releases/tag/v0.6.5) · [返回首页](README.md)
+> [下载 0.6.5 模组 JAR](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge/releases/tag/v0.6.5) · [返回首页](README.md)
 
 # 植物与僵尸 v0.6.5：模组安装与入门
 
