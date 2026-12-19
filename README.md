@@ -1,4 +1,4 @@
-# [Plants-and-Zombies--Minecraft 1.20.1 Forge](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge)
+# [Plants-and-Zombies for Minecraft 1.20.1 Forge](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge)
 
 这是joshxviii/plants-and-zombies模组的Minecraft 1.20.1 Forge版本，使用GPT 6.2/6.3 Astra完成
 
