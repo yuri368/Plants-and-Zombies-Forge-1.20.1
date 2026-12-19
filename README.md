@@ -1,14 +1,12 @@
 # [Plants-and-Zombies for Minecraft 1.20.1 Forge](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge)
 
-这是joshxviii/plants-and-zombies模组的Minecraft 1.20.1 Forge版本，使用GPT 6.2/6.3 Astra完成
-
-这是非官方移植版，不是原作者发布的官方版本。
-
-详细介绍可以查看原模组：https://github.com/joshxviii/plants-and-zombies
+这是 [joshxviii 的 Plants & Zombies](https://github.com/joshxviii/plants-and-zombies) 的**非官方移植版**，适用于《我的世界》Java 版 1.20.1（Forge），由 GPT 6.2 / 6.3 Astra 完成。玩法介绍见原项目。
 
 ## 下载和安装
 
 **[下载模组 JAR（0.6.5）](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/download/v0.6.5/Plants_and_Zombies_Forge_1.20.1_0.6.5.jar)** · [版本说明与对应源码](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/tag/v0.6.5)
+
+下载后不用解压，把 `.jar` 文件直接放进这个 Forge 游戏实例的 `mods` 文件夹，再启动游戏。如果装过本模组的旧版，先移走旧 JAR。
 
 | 项目 | 版本 |
 | --- | --- |
