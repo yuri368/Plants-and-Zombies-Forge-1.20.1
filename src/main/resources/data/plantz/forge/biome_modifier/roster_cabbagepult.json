@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:plant/has_cabbagepult",
+  "spawners": {
+    "type": "plantz:cabbagepult",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

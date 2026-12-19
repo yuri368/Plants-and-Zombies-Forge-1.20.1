@@ -1,0 +1,2 @@
+import net.minecraftforge.srgutils.*; import java.io.*; import java.nio.file.*;
+class Maps {public static void main(String[] a)throws Exception {var m=IMappingFile.load(new File(a[0])).reverse().chain(IMappingFile.load(new File(a[1])).reverse()); m.write(Path.of("srg-named.tsrg").toAbsolutePath(), IMappingFile.Format.TSRG2,false);m.reverse().write(Path.of("named-srg.tsrg").toAbsolutePath(),IMappingFile.Format.TSRG2,false);}}

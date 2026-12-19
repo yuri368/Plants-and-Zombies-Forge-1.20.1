@@ -1,0 +1,25 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "plantz:music_disc_grassy_groove",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "killer",
+          "predicate": {
+            "type": "plantz:backup_dancer"
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:entities/disco_zombie",
+  "type": "minecraft:entity"
+}

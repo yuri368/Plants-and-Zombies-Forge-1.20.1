@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:plant/has_lightning_reed",
+  "spawners": {
+    "type": "plantz:lightning_reed",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 3
+  }
+}

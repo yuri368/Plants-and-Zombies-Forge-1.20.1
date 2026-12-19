@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{Plant:\"plantz:cherrybomb\",PlantzTier:1}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{Plant:\"plantz:cherrybomb\",PlantzTier:2}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "plantz:seed_packet",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{Plant:\"plantz:cherrybomb\",PlantzTier:3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

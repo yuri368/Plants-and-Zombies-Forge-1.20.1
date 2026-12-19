@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "balloon_dye",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "item": "minecraft:black_dye"
+    },
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "tag": "plantz:balloons"
+    },
+    {
+      "tag": "plantz:balloons"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "plantz:black_balloon"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:zombie/common_spawns",
+  "spawners": {
+    "type": "plantz:newspaper_zombie",
+    "weight": 14,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:zombie/common_spawns",
+  "spawners": {
+    "type": "plantz:electric_slide",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

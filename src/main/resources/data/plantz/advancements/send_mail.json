@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "item": "plantz:letter"
+    },
+    "title": {
+      "translate": "advancements.plantz.send_mail"
+    },
+    "description": {
+      "translate": "advancements.plantz.send_mail.description"
+    }
+  },
+  "parent": "plantz:root",
+  "criteria": {
+    "sent": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

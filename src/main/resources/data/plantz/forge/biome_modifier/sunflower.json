@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:plant/has_sunflower",
+  "spawners": {
+    "type": "plantz:sunflower",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

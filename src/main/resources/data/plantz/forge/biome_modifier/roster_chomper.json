@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:plant/has_chomper",
+  "spawners": {
+    "type": "plantz:chomper",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

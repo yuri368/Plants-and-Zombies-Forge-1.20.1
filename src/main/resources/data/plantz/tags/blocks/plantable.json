@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:mud",
+    "minecraft:dirt_path",
+    "minecraft:lily_pad",
+    "minecraft:flower_pot",
+    "minecraft:clay",
+    "minecraft:soul_soil",
+    "minecraft:moss_carpet",
+    "minecraft:moss_block",
+    "minecraft:grass_block",
+    "#minecraft:dirt",
+    "#minecraft:nylium",
+    "#plantz:gives_plant_pot_protection",
+    "#plantz:farmable"
+  ]
+}

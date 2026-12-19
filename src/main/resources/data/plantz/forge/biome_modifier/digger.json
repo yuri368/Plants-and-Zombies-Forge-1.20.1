@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:zombie/has_digger",
+  "spawners": {
+    "type": "plantz:digger_zombie",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

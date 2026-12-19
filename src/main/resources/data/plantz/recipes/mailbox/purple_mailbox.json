@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "mailbox_dye",
+  "ingredients": [
+    {
+      "tag": "plantz:mailboxes"
+    },
+    {
+      "item": "minecraft:purple_dye"
+    }
+  ],
+  "result": {
+    "item": "plantz:purple_mailbox"
+  }
+}

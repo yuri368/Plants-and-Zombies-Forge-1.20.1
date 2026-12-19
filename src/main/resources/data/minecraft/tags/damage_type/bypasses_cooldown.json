@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "plantz:plant",
+    "plantz:plant_electric",
+    "plantz:zombie_electric",
+    "plantz:electric_zap"
+  ]
+}

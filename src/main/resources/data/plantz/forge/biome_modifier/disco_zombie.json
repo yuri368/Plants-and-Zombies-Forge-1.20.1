@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#plantz:zombie/common_spawns",
+  "spawners": {
+    "type": "plantz:disco_zombie",
+    "weight": 12,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

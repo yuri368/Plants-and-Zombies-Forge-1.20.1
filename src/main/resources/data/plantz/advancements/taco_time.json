@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "plantz:taco"
+    },
+    "title": {
+      "translate": "advancements.plantz.taco_time"
+    },
+    "description": {
+      "translate": "advancements.plantz.taco_time.description"
+    },
+    "frame": "goal"
+  },
+  "parent": "plantz:craft_plant_flag",
+  "criteria": {
+    "boss_1": {
+      "trigger": "minecraft:impossible"
+    },
+    "boss_2": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "boss_1"
+    ],
+    [
+      "boss_2"
+    ]
+  ]
+}

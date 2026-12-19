@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "@": {
+      "tag": "plantz:mailboxes"
+    },
+    "#": {
+      "item": "plantz:brainz_alloy"
+    },
+    "+": {
+      "item": "plantz:newspaper"
+    },
+    "*": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "###",
+    "#+#",
+    "*@*"
+  ],
+  "result": {
+    "count": 1,
+    "item": "plantz:mail_collection_box"
+  }
+}

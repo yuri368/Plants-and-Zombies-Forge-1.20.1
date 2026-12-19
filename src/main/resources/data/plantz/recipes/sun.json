@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "plantz:sun_bottle"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "plantz:sun"
+  }
+}

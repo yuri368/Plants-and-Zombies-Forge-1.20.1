@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "item": "plantz:seed_packet"
+    },
+    "title": {
+      "translate": "advancements.plantz.level_up"
+    },
+    "description": {
+      "translate": "advancements.plantz.level_up.description"
+    }
+  },
+  "parent": "plantz:grow_plant_seeds",
+  "criteria": {
+    "obtain_tiered_seed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

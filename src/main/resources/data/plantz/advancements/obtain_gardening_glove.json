@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "plantz:gardening_glove"
+    },
+    "title": {
+      "translate": "advancements.plantz.obtain_gardening_glove"
+    },
+    "description": {
+      "translate": "advancements.plantz.obtain_gardening_glove.description"
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "parent": "plantz:root",
+  "criteria": {
+    "has_glove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "plantz:gardening_glove"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

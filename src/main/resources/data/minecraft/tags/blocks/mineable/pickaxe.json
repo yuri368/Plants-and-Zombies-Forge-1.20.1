@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "plantz:gravestone",
+    "plantz:brainz_alloy_block",
+    "plantz:reinforced_brainz_alloy_block",
+    "plantz:treaded_brainz_alloy_block",
+    "plantz:smooth_brainz_alloy_block"
+  ]
+}
