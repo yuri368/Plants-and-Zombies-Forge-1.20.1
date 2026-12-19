@@ -1,6 +1,10 @@
-# [Plants-and-Zombies--Minecraft 1.20.1](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge) Forge
+# [Plants-and-Zombies--Minecraft 1.20.1 Forge](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge)
 
-这是一个给 **《我的世界》Java 版**用的植物大战僵尸主题模组（Mod）。本移植的模组版本是 **0.6.5**，运行在**游戏版本 1.20.1**上。你可以种植和培育植物，用植物抵挡僵尸进攻，还能和村民交易、收取信件和奖励。这是非官方移植版，不是原作者发布的官方版本。
+这是joshxviii/plants-and-zombies模组的Minecraft 1.20.1 Forge版本，使用GPT 6.2/6.3 Astra完成
+
+这是非官方移植版，不是原作者发布的官方版本。
+
+详细介绍可以查看原模组：https://github.com/joshxviii/plants-and-zombies
 
 ## 下载和安装
 
@@ -8,21 +12,13 @@
 
 | 项目 | 版本 |
 | --- | --- |
-| 游戏版本 | 《我的世界》Java 版 **1.20.1**。不支持基岩版。 |
+| 游戏版本 | 《我的世界》Java 版 **1.20.1**。 |
 | Forge 模组加载器版本 | **Forge 47.4.29**（已验证）。这个版本不是给 Fabric 或 NeoForge 用的。 |
 | Java 运行环境 | **64 位 Java 17**。 |
-| 本移植模组版本 | **0.6.5**（下载的 JAR 版本）。 |
-| 上游原版模组版本 | **Plants & Zombies 1.5.3 源码快照**（原本面向《我的世界》Java 版 **26.3**，不是安装要求）。 |
-
-1. 在启动器里创建或选择 **《我的世界》1.20.1 + Forge 47.4.29** 的游戏实例。
-2. 下载上面的 **.jar**，直接放进这个实例的 **mods** 文件夹。不要解压，也不用下载 Source code。
-3. 用这个 Forge 实例启动游戏。如果已经装了本移植的旧版，先移走旧 JAR，只留一个版本。已有世界请先备份，优先用存档副本试装。
+| 本移植模组版本 | **0.6.5**。 |
+| 上游原版模组版本 | **Plants & Zombies 1.5.3 源码快照**。 |
 
 [中文入门和玩法](README-zh_CN.md) · [开发者构建说明](BUILD.md)
-
-## 0.6.5 更新
-
-远处信箱恢复加载后不用重启就能继续收件；修复超能僵尸待机、机械僵尸变形动画，以及小窗口下中文植物图鉴的页码排版。独立测试世界已验证 17 波进攻、重启续战及领奖；未验证真实旧存档和双客户端联机。
 
 ## 原作与移植
 
