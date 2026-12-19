@@ -1,4 +1,4 @@
-> 从 [0.6.5 发布页](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge/releases/tag/v0.6.5) 下载名称带 Corresponding_Source 的 ZIP，再按下面的步骤构建；不要用 GitHub 自动生成的 Source code ZIP。
+> 从 [0.6.5 发布页](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/tag/v0.6.5) 下载名称带 Corresponding_Source 的 ZIP，再按下面的步骤构建；不要用 GitHub 自动生成的 Source code ZIP。
 
 # 0.6.5 正式版离线重建
 

@@ -1,4 +1,4 @@
-# [Plants-and-Zombies for Minecraft 1.20.1 Forge](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge)
+# [Plants-and-Zombies for Minecraft 1.20.1 Forge](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge)
 
 这是joshxviii/plants-and-zombies模组的Minecraft 1.20.1 Forge版本，使用GPT 6.2/6.3 Astra完成
 
@@ -8,7 +8,7 @@
 
 ## 下载和安装
 
-**[下载模组 JAR（0.6.5）](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge/releases/download/v0.6.5/Plants_and_Zombies_Forge_1.20.1_0.6.5.jar)** · [版本说明与对应源码](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge/releases/tag/v0.6.5)
+**[下载模组 JAR（0.6.5）](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/download/v0.6.5/Plants_and_Zombies_Forge_1.20.1_0.6.5.jar)** · [版本说明与对应源码](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/tag/v0.6.5)
 
 | 项目 | 版本 |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 - **原作：** [joshxviii/plants-and-zombies](https://github.com/joshxviii/plants-and-zombies) 及上游贡献者。本移植基于[上游提交 172fcb9](https://github.com/joshxviii/plants-and-zombies/commit/172fcb99440c7a384ea1301a9f0f2be73f25ebc0)。[该提交的构建配置](https://raw.githubusercontent.com/joshxviii/plants-and-zombies/172fcb99440c7a384ea1301a9f0f2be73f25ebc0/gradle.properties)标明原版模组为 1.5.3、游戏为 26.3，配置了 Fabric 和 NeoForge。本项目是从这份源码移植，并非重打包原版 JAR。
 - **移植：** 本项目的《我的世界》Java 版 1.20.1 Forge 移植工作全权由 **GPT Astra 大人**完成。
-- **授权：** 移植代码按 [MPL-2.0](LICENSE) 发布。仓库是供阅读的代码快照；与发布 JAR 对应、含资源和构建辅助文件的源码 ZIP 在 [0.6.5 Releases](https://github.com/yuri368/Plants-and-Zombies--Minecraft-1.20.1-Forge/releases/tag/v0.6.5) 单独提供。见 [NOTICE.txt](NOTICE.txt) 和 [Forge 模板署名](CREDITS.txt)。
+- **授权：** 移植代码按 [MPL-2.0](LICENSE) 发布。仓库是供阅读的代码快照；与发布 JAR 对应、含资源和构建辅助文件的源码 ZIP 在 [0.6.5 Releases](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/tag/v0.6.5) 单独提供。见 [NOTICE.txt](NOTICE.txt) 和 [Forge 模板署名](CREDITS.txt)。
 
 本项目不受 EA 或其许可方背书，也与其无关联；不是 Mojang、Forge 或上游作者的官方版本。
 
