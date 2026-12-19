@@ -1,20 +1,33 @@
-# Plants & Zombies · 非官方 Forge 1.20.1 移植
+# 植物与僵尸：我的世界 1.20.1 模组（Forge 版）
 
-**本项目的 Forge 1.20.1 移植工作全权由 GPT Astra 大人完成。**
-原版 Plants & Zombies 由 **joshxviii 及上游贡献者**创作；本仓库不代表原作者，也不是 EA、PopCap、Mojang 或 Minecraft Forge 的官方项目。
+这是一个给 **《我的世界》Java 版 1.20.1** 用的植物大战僵尸主题模组（Mod）。你可以种植和培育植物，用植物抵挡僵尸进攻，还能和村民交易、收取信件和奖励。这是非官方移植版，不是原作者发布的官方版本。
 
-- 原版：[joshxviii/plants-and-zombies](https://github.com/joshxviii/plants-and-zombies)
-- 移植基于[上游固定提交](https://github.com/joshxviii/plants-and-zombies/commit/172fcb99440c7a384ea1301a9f0f2be73f25ebc0)。
-- 目标版本：**Minecraft Java 1.20.1 / Forge 47.4.29 / Java 17**。模组 ID：**plantz**。
+## 下载和安装
 
-## 0.6.5 公开源码快照
+**[下载模组 JAR（0.6.5）](https://github.com/yuri368/Plants-and-Zombies-Forge-1.20.1/releases/download/v0.6.5/Plants_and_Zombies_Forge_1.20.1_0.6.5.jar)** · [版本说明与对应源码](https://github.com/yuri368/Plants-and-Zombies-Forge-1.20.1/releases/tag/v0.6.5)
 
-这是独立维护的非官方移植。本仓库公开 Java 源码、语言文件、游戏逻辑数据和构建辅助文件，不附可安装 JAR，也不包含贴图、音频、模型等尚未逐项核清的素材。此快照本身不是可运行的完整安装包。原有构建说明供参考，完整构建需要另行取得可合法使用的运行素材和外部依赖。
+| 你需要什么 | 对应版本 |
+| --- | --- |
+| 游戏 | 《我的世界》Java 版 **1.20.1**。不支持基岩版。 |
+| 模组加载器 | **Forge 47.4.29**（已验证）。这个版本不是给 Fabric 或 NeoForge 用的。 |
+| Java | **64 位 Java 17**。 |
 
-0.6.5 修复了远端信箱投递、超能僵尸待机与 Robo 变形过渡，以及小窗口下的中文图鉴排版。完整内部构建曾在隔离环境验证；不代表这个源码快照已作为完整成品发布，也不代表多人服或既有存档已验收。
+1. 在启动器里创建或选择 **《我的世界》1.20.1 + Forge 47.4.29** 的游戏实例。
+2. 下载上面的 **.jar**，直接放进这个实例的 **mods** 文件夹。不要解压，也不用下载 Source code。
+3. 用这个 Forge 实例启动游戏。如果已经装了本移植的旧版，先移走旧 JAR，只留一个版本。已有世界请先备份，优先用存档副本试装。
 
-## License
+[中文入门和玩法](README-zh_CN.md) · [开发者构建说明](BUILD.md)
 
-移植代码按 [Mozilla Public License 2.0](LICENSE) 发布。原作者、上游提交及非官方声明见 [NOTICE.txt](NOTICE.txt)。Forge 模板的附带许可与署名另见 [LICENSE.txt](LICENSE.txt) 和 [CREDITS.txt](CREDITS.txt)。这些许可不替第三方商标或素材授予权利。
+## 0.6.5 更新
 
-**Unofficial Minecraft 1.20.1 Forge backport.** Original project by joshxviii and upstream contributors. The Forge port was completed by GPT Astra. This public snapshot contains source only, not the installable mod or unverified media.
+远处信箱恢复加载后不用重启就能继续收件；修复超能僵尸待机、机械僵尸变形动画，以及小窗口下中文植物图鉴的页码排版。独立测试世界已验证 17 波进攻、重启续战及领奖；未验证真实旧存档和双客户端联机。
+
+## 原作与移植
+
+- **原作：** [joshxviii/plants-and-zombies](https://github.com/joshxviii/plants-and-zombies) 及上游贡献者。本移植基于[这个上游提交](https://github.com/joshxviii/plants-and-zombies/commit/172fcb99440c7a384ea1301a9f0f2be73f25ebc0)。
+- **移植：** 本项目的《我的世界》Java 版 1.20.1 Forge 移植工作全权由 **GPT Astra 大人**完成。
+- **授权：** 移植代码按 [MPL-2.0](LICENSE) 发布。仓库是供阅读的代码快照；与发布 JAR 对应、含资源和构建辅助文件的源码 ZIP 在 [0.6.5 Releases](https://github.com/yuri368/Plants-and-Zombies-Forge-1.20.1/releases/tag/v0.6.5) 单独提供。见 [NOTICE.txt](NOTICE.txt) 和 [Forge 模板署名](CREDITS.txt)。
+
+本项目不受 EA 或其许可方背书，也与其无关联；不是 Mojang、Forge 或上游作者的官方版本。
+
+**English:** An unofficial Plants & Zombies mod for **Minecraft Java Edition 1.20.1**, using **Forge 47.4.29** and **64-bit Java 17**. Original mod by joshxviii and upstream contributors; this Forge port was completed by GPT Astra. Download the .jar from Releases and put it in your Forge instance's mods folder.

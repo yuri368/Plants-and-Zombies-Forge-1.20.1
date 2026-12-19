@@ -1,8 +1,8 @@
-> 本页记录完整内部构建的玩法及安装方式。GitHub 公开的是源码快照，不提供可安装 JAR，也不提供未核清的素材。请先阅读仓库首页 [README](README.md)。
+> [下载 0.6.5 模组 JAR](https://github.com/yuri368/Plants-and-Zombies-Forge-1.20.1/releases/tag/v0.6.5) · [返回首页](README.md)
 
-# Plants & Zombies 0.6.5 · Minecraft 1.20.1 原生 Forge 移植
+# 植物与僵尸 0.6.5：《我的世界》1.20.1 模组安装与入门
 
-适用于 Minecraft Java 1.20.1、Forge 47.4.29、64 位 Java 17。退出游戏并备份世界和配置，移开旧版同名模组，只把“模组”目录内的一个 JAR 放进测试实例的 mods。不要与旧版同时加载。
+适用于 Minecraft Java 1.20.1、Forge 47.4.29、64 位 Java 17。退出游戏并备份世界和配置，移开旧版同名模组，从发布页下载 JAR，直接放进游戏实例的 mods 文件夹。不要与旧版同时加载。
 
 这是 Joshxviii 及上游贡献者作品的非官方移植。模组 ID 为 plantz。无需 Connector、Fabric 或 NeoForge。TerraBlender 为墓园生物群系的可选依赖。建议先在独立世界验证。构建方法见“源码/BUILD.md”。
 
@@ -31,4 +31,3 @@
 ## 开发与授权
 
 MPL-2.0。源自 Joshxviii 及上游贡献者的作品，固定提交 `172fcb99440c7a384ea1301a9f0f2be73f25ebc0`。保留随包源码、版权/许可说明及对应构建和隔离验证记录。
-

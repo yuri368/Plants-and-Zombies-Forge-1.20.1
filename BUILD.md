@@ -1,4 +1,4 @@
-> 以下为完整内部发布包的原始离线构建流程。此公开快照未包含完整运行资源，且源码目录已放在仓库根目录。照抄原流程不能从该快照直接重现内部 JAR。
+> 从 [0.6.5 发布页](https://github.com/yuri368/Plants-and-Zombies-Forge-1.20.1/releases/tag/v0.6.5) 下载名称带 Corresponding_Source 的 ZIP，再按下面的步骤构建；不要用 GitHub 自动生成的 Source code ZIP。
 
 # 0.6.5 正式版离线重建
 
@@ -23,4 +23,3 @@ Get-FileHash "D:\build\plantz065\result\Plants_and_Zombies_Forge_1.20.1_0.6.5.ja
 脚本在新目录生成双向映射，合并并重映射开发类路径，应用 Forge 的 BlockEntitySupplier 访问规则，随后调用 compile-native-recovery.py 编译正式源码，展开模组属性，重映射并检查正式 JAR。请只使用 result 下以 Plants_and_Zombies 开头的文件。不要安装过程中的 named.jar、dev.jar 或 mapped.jar。
 
 本次重建 SHA-256 为 a77b30b9f255b7c17d15635d4be20a5ac13e233f5e6992fa040b5c377fc6f6a9。若压缩库或 JDK 不同，容器哈希可能变化，可进一步比较解压后各条目。失败时查看报错指出的阶段日志。更换输出目录再试。
-
