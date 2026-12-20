@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 package joshxviii.plantz.forge1201;
+import net.minecraft.network.syncher.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -100,10 +101,29 @@ public final class Plantz {
  public static class Plant extends PathfinderMob {
   private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> EXTRA_STAGE=net.minecraft.network.syncher.SynchedEntityData.defineId(Plant.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
   private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> TIER=net.minecraft.network.syncher.SynchedEntityData.defineId(Plant.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
+  private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(Plant.class,EntityDataSerializers.LONG);
+  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(Plant.class,EntityDataSerializers.INT);
+  private static final EntityDataAccessor<Float> AIM=SynchedEntityData.defineId(Plant.class,EntityDataSerializers.FLOAT);
+  private static final EntityDataAccessor<Float> ELEVATION=SynchedEntityData.defineId(Plant.class,EntityDataSerializers.FLOAT);
+  private static final EntityDataAccessor<Boolean> SLEEP=SynchedEntityData.defineId(Plant.class,EntityDataSerializers.BOOLEAN);
+  private static final EntityDataAccessor<Boolean> BURIED=SynchedEntityData.defineId(Plant.class,EntityDataSerializers.BOOLEAN);
+  final PlantMotion motion=new PlantMotion();
+  int action(){return entityData.get(ACTION);}
+  long started(){return entityData.get(START);}
+  boolean asleep(){return entityData.get(SLEEP);}
+  void sleep(boolean asleep){entityData.set(SLEEP,asleep);}
+  void buried(boolean value){entityData.set(BURIED,value);}
+  boolean buried(){return entityData.get(BURIED);}
+  float facing(){return entityData.get(AIM);}
+  float elevation(){return entityData.get(ELEVATION);}
+  void aim(float y,float x){entityData.set(AIM,y);entityData.set(ELEVATION,x);}
+  void animation(int a,long start){entityData.set(ACTION,a);entityData.set(START,start);}
   int tierRevision=-1;
   int tier(){return entityData.get(TIER);}
   void setTier(int value,boolean heal){entityData.set(TIER,GardenTiers.cap(value));GardenTiers.apply(this,heal);}
-  @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TIER,0);entityData.define(EXTRA_STAGE,0);entityData.define(CAFFEINATED,false);entityData.define(WEARER_ID,-1);entityData.define(ROLLING,false);}
+  @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TIER,0);entityData.define(EXTRA_STAGE,0);entityData.define(CAFFEINATED,false);entityData.define(WEARER_ID,-1);entityData.define(ROLLING,false);
+   entityData.define(START,-1L);entityData.define(ACTION,0);entityData.define(AIM,720f);
+   entityData.define(ELEVATION,0f);entityData.define(SLEEP,false);entityData.define(BURIED,false);}
   int getExtraStage(){return entityData.get(EXTRA_STAGE);}
   void setExtraStage(int value){entityData.set(EXTRA_STAGE,value);}
   // Only GardenRoster's active kelp attack uses these server-side fields.
@@ -121,12 +141,15 @@ public final class Plantz {
   private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CAFFEINATED=net.minecraft.network.syncher.SynchedEntityData.defineId(Plant.class,net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
   boolean caffeinated(){return entityData.get(CAFFEINATED);}
   void applyCoffee(int t){coffeeTicks=t;entityData.set(CAFFEINATED,t>0);}
-  public Plant(EntityType<? extends Plant> t,Level l){super(t,l);actionTicks= t==FLOWER.get()?900:t==MUSHROOM.get()?1300:t==POTATO.get()?170+random.nextInt(40):t==CHERRY.get()?20:19;}
+  public Plant(EntityType<? extends Plant> t,Level l){super(t,l);actionTicks= t==FLOWER.get()?900:t==MUSHROOM.get()?1300:t==POTATO.get()?170+random.nextInt(40):t==CHERRY.get()?20:19;
+   var kind=RosterPlants.byType.get(t);
+   if(kind==RosterPlants.Kind.BEAN||kind==RosterPlants.Kind.GRAVE)actionTicks=0;
+   if(t==POTATO.get())buried(true);}
   @Override public boolean isPushable(){return false;}
   @Override public boolean canBreatheUnderwater(){return getType()==GardenRoster.SEA.get()||getType()==GardenRoster.KELP.get()||super.canBreatheUnderwater();}
   @Override public boolean canBeCollidedWith(){return wornBy()<0&&rollTicks<=0&&(getType()==WALL.get()||getType()==GardenRoster.NUT.get())&&isAlive();}
   @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.addAdditionalSaveData(n);n.putInt("ActionTicks",actionTicks);if(getType()==REPEATER.get())n.putInt("Burst",burst);if(getType()==SQUASH.get())n.putInt("SquashTime",getExtraStage());if(getType()==MUSHROOM.get())n.putInt("MushroomAge",getExtraStage());if(getType()==CHERRY.get())n.putInt("CherryFuse",getExtraStage());if(owner!=null)n.putUUID("Planter",owner);if(attachment!=null)n.putUUID("PlantzAttachment",attachment);if(wearer!=null)n.putUUID("PlantzWearer",wearer);if(rollTicks>0){n.putInt("PlantzRollTicks",rollTicks);var hit=new net.minecraft.nbt.ListTag();for(var id:rolledOver)hit.add(net.minecraft.nbt.NbtUtils.createUUID(id));n.put("PlantzRolledOver",hit);}if(coffeeTicks>0)n.putInt("PlantzCoffeeTicks",coffeeTicks);if(RosterPlants.byType.containsKey(getType()))n.putInt("RosterStage",getExtraStage());if(getType()==GardenRoster.KELP.get())GardenRoster.saveKelpPull(this,n);n.putInt("Water",water);n.putInt("GrowTime",growTime);n.putInt("SeedSun",seedSun);if(tier()>0)n.putInt(GardenTiers.KEY,tier());if(getType()==GardenRoster.MARIGOLD.get())n.putString("PlantColor",GardenRoster.color(this));}
-  @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.readAdditionalSaveData(n);if(n.contains("ActionTicks"))actionTicks=n.getInt("ActionTicks");if(n.contains("Burst"))burst=n.getInt("Burst");if(n.contains("SquashTime"))setExtraStage(n.getInt("SquashTime"));if(n.contains("MushroomAge"))setExtraStage(n.getInt("MushroomAge"));if(n.contains("CherryFuse"))setExtraStage(n.getInt("CherryFuse"));if(n.hasUUID("Planter")){owner=n.getUUID("Planter");setPersistenceRequired();}if(n.hasUUID("PlantzAttachment"))attachment=n.getUUID("PlantzAttachment");if(n.hasUUID("PlantzWearer"))wearer=n.getUUID("PlantzWearer");rollTicks=n.getInt("PlantzRollTicks");syncRoll(rollTicks>0);for(var id:n.getList("PlantzRolledOver",net.minecraft.nbt.Tag.TAG_INT_ARRAY))rolledOver.add(net.minecraft.nbt.NbtUtils.loadUUID(id));applyCoffee(n.getInt("PlantzCoffeeTicks"));if(n.contains("RosterStage"))setExtraStage(n.getInt("RosterStage"));if(getType()==GardenRoster.KELP.get())GardenRoster.loadKelpPull(this,n);if(getType()==GardenRoster.MARIGOLD.get())setExtraStage(GardenRoster.color(n.getString("PlantColor")));water=n.getInt("Water");growTime=n.getInt("GrowTime");seedSun=n.getInt("SeedSun");if(n.contains(GardenTiers.KEY)){setTier(n.getInt(GardenTiers.KEY),false);if(n.contains("Health",99))setHealth(Math.min(getMaxHealth(),n.getFloat("Health")));}}
+  @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.readAdditionalSaveData(n);if(n.contains("ActionTicks"))actionTicks=n.getInt("ActionTicks");if(n.contains("Burst"))burst=n.getInt("Burst");if(n.contains("SquashTime"))setExtraStage(n.getInt("SquashTime"));if(getType()==POTATO.get())buried(actionTicks>0);if(n.contains("MushroomAge"))setExtraStage(n.getInt("MushroomAge"));if(n.contains("CherryFuse"))setExtraStage(n.getInt("CherryFuse"));if(n.hasUUID("Planter")){owner=n.getUUID("Planter");setPersistenceRequired();}if(n.hasUUID("PlantzAttachment"))attachment=n.getUUID("PlantzAttachment");if(n.hasUUID("PlantzWearer"))wearer=n.getUUID("PlantzWearer");rollTicks=n.getInt("PlantzRollTicks");syncRoll(rollTicks>0);for(var id:n.getList("PlantzRolledOver",net.minecraft.nbt.Tag.TAG_INT_ARRAY))rolledOver.add(net.minecraft.nbt.NbtUtils.loadUUID(id));applyCoffee(n.getInt("PlantzCoffeeTicks"));if(n.contains("RosterStage"))setExtraStage(n.getInt("RosterStage"));if(getType()==GardenRoster.KELP.get())GardenRoster.loadKelpPull(this,n);if(getType()==GardenRoster.MARIGOLD.get())setExtraStage(GardenRoster.color(n.getString("PlantColor")));water=n.getInt("Water");growTime=n.getInt("GrowTime");seedSun=n.getInt("SeedSun");if(n.contains(GardenTiers.KEY)){setTier(n.getInt(GardenTiers.KEY),false);if(n.contains("Health",99))setHealth(Math.min(getMaxHealth(),n.getFloat("Health")));}}
   @Override public boolean removeWhenFarAway(double dist){return owner==null;}
   @Override public InteractionResult mobInteract(Player p,InteractionHand h){if(wornBy()>=0)return InteractionResult.PASS;var wearing=HeadGarden.attach(this,p,h);if(wearing!=InteractionResult.PASS)return wearing;var result=Progression.interact(this,p,h);return result==InteractionResult.PASS?super.mobInteract(p,h):result;}
   @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource source,float damage){
@@ -134,6 +157,7 @@ public final class Plantz {
    if(!level().isClientSide&&level().getBlockState(Progression.plantGround(this)).is(Progression.POT))damage*=.5f;
    boolean hit=super.hurt(source,damage);
    if(hit&&getType()==HYPNO.get()&&level() instanceof ServerLevel sl&&ExtraPlants.awake(this)&&source.getEntity() instanceof LivingEntity attacker){
+    motion.begin(this,PlantMotion.NORMAL);
     if(CombatEffects.turn(attacker,800))sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SPORE_BLOSSOM_AIR,getX(),getY()+.45,getZ(),36,.6,.35,.6,.02);
    }
    return hit;
@@ -147,23 +171,30 @@ public final class Plantz {
    if(l.addFreshEntity(replacement))discard();
   }
   @Override public void aiStep(){var rolling=PlantLaunch.before(this);super.aiStep();if(!(level() instanceof ServerLevel s)||!isAlive())return;
-   GardenTiers.refresh(this);if(PlantLaunch.after(this,s,rolling))return;if(wearer==null)GardenRoster.floatPlant(this);if(coffeeTicks>0&&--coffeeTicks==0)applyCoffee(0);if(powered>0)powered--;if(!RosterPlants.utility(getType())&&getType()!=SQUASH.get()&&owner!=null&&wearer==null&&!isPassenger()&&onGround()&&!(GardenRoster.water(getType())?GardenRoster.aquaticRoot(this):RosterPlants.canRoot(getType(),s.getBlockState(Progression.plantGround(this))))){
+   motion.update(this);GardenTiers.refresh(this);if(PlantLaunch.after(this,s,rolling))return;if(wearer==null)GardenRoster.floatPlant(this);if(coffeeTicks>0&&--coffeeTicks==0)applyCoffee(0);if(powered>0)powered--;if(!RosterPlants.utility(getType())&&getType()!=SQUASH.get()&&owner!=null&&wearer==null&&!isPassenger()&&onGround()&&!(GardenRoster.water(getType())?GardenRoster.aquaticRoot(this):RosterPlants.canRoot(getType(),s.getBlockState(Progression.plantGround(this))))){
     if(++unrooted>=100&&unrooted%20==0)hurt(damageSources().generic(),2);
    }else{unrooted=0;}
    if(wearer==null&&Progression.progress(this,s)||ExtraPlants.runSpecial(this,s)||RosterPlants.tick(this,s)||GardenRoster.tick(this,s))return;
    if(getType()==SQUASH.get()){HalftimePlants.squashTick(this,s);return;}
    if(getType()==CHERRY.get()){Cherry.tick(this,s);return;}
    if(getType()==WALL.get()||getType()==HYPNO.get())return;
-   if(getType()==FLOWER.get()){if(s.isDay()&&--actionTicks<=0){SunOrb.award(s,position().add(0,.57,0),1);actionTicks=(int)((890+random.nextInt(31))*(powered>0?.8:1));}return;}
-   if(actionTicks>0){actionTicks--;return;} if(tickCount%3!=0)return;
-   var target=s.getEntitiesOfClass(Monster.class,getBoundingBox().inflate(14),m->m.isAlive()&&!CombatEffects.hypnotized(m)&&!(m instanceof Creeper)&&(m instanceof Zombie||owner!=null)&&hasLineOfSight(m)).stream().min(java.util.Comparator.comparingDouble(m->distanceToSqr(m))).orElse(null);
-   if(target==null)return;lookAt(target,90,90); var pea=new Pea(PROJECTILE.get(),s);pea.setOwner(this);pea.element=getType()==FIRE.get()?2:getType()==ICE.get()?1:getType()==ELECTRIC_PEA.get()?3:0;pea.setPos(getX(),getY()+.75,getZ());pea.shoot(target.getX()-getX(),target.getY(.5)-pea.getY(),target.getZ()-getZ(),1.2f,0);s.addFreshEntity(pea);if(getType()==REPEATER.get()){actionTicks=burst++==0?(powered>0?4:5):(powered>0?11:14);if(burst>=2)burst=0;}else if(getType()==ELECTRIC_PEA.get())actionTicks=powered>0?17:22;else actionTicks=powered>0?15:19;
+   if(getType()==FLOWER.get()){if(s.isDay()&&actionTicks==11)motion.begin(this,PlantMotion.NORMAL);if(s.isDay()&&--actionTicks<=0){SunOrb.award(s,position().add(0,.57,0),1);actionTicks=(int)((890+random.nextInt(31))*(powered>0?.8:1));}return;}
+   int delay=getType()==REPEATER.get()?2:3;
+   if(!motion.search(this,delay))return;
+   var target=s.getEntitiesOfClass(Monster.class,getBoundingBox().inflate(14),m->m.isAlive()&&!CombatEffects.hypnotized(m)&&!(m instanceof Creeper)&&(m instanceof Zombie||owner!=null)&&hasLineOfSight(m)).stream().min(java.util.Comparator.comparingDouble(m->motion.locked(m)?-1:distanceToSqr(m))).orElse(null);
+   if(!motion.ready(this,target,delay))return;
+   var pea=new Pea(PROJECTILE.get(),s);pea.setOwner(this);pea.flavor(getType()==FIRE.get()?2:getType()==ICE.get()?1:getType()==ELECTRIC_PEA.get()?3:0);pea.setPos(PlantMotion.origin(this,target,.44,.80));
+   pea.shoot(target.getX()-pea.getX(),target.getY(.5)-pea.getY(),target.getZ()-pea.getZ(),1.2f,0);s.addFreshEntity(pea);if(getType()==REPEATER.get()){actionTicks=burst++==0?(powered>0?4:5):(powered>0?11:14);if(burst>=2)burst=0;}else if(getType()==ELECTRIC_PEA.get())actionTicks=powered>0?17:22;else actionTicks=powered>0?15:19;
   }
  }
  public static class Pea extends ThrowableItemProjectile {
+  private static final EntityDataAccessor<Integer> ELEMENT=SynchedEntityData.defineId(Pea.class,EntityDataSerializers.INT);
   int element;
+  int flavor(){return entityData.get(ELEMENT);}
+  void flavor(int n){element=n;entityData.set(ELEMENT,n);}
+  @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(ELEMENT,0);}
   @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.addAdditionalSaveData(n);n.putInt("Element",element);}
-  @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.readAdditionalSaveData(n);element=n.getInt("Element");}
+  @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag n){super.readAdditionalSaveData(n);flavor(n.getInt("Element"));}
   public Pea(EntityType<? extends Pea> t,Level l){super(t,l);setNoGravity(true);}
   @Override protected Item getDefaultItem(){return PEA.get();}
   @Override protected boolean canHitEntity(Entity e){return !(e instanceof Plant)&&super.canHitEntity(e);}

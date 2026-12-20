@@ -82,6 +82,9 @@ final class PlantLaunch {
   for(var target:level.getEntitiesOfClass(LivingEntity.class,sweep,e->e.isAlive()&&e!=p&&!(e instanceof Plantz.Plant)&&e!=owner)){
    if(target instanceof Player other&&owner!=null&&!owner.canHarmPlayer(other))continue;
    if(p.rolledOver.contains(target.getUUID()))continue;
+   if(p.getType()==GardenRoster.NUT.get()&&RosterPlants.target(p,target)){
+    GardenRoster.explode(p,level);return true;
+   }
    if(target.hurt(src,(float)(speed*7*1.25*(1+GardenTiers.bonus(p,GardenTiers.Stat.STRENGTH))))){
     p.rolledOver.add(target.getUUID());
     var v=target.position().subtract(p.position()).normalize().scale(1.25);

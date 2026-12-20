@@ -1,2 +1,3 @@
 Upstream: https://github.com/joshxviii/plants-and-zombies @ 172fcb99440c7a384ea1301a9f0f2be73f25ebc0. Original plant geometry, plant and item textures, and translated gameplay are from that project. This unofficial locally built partial port is distributed with its corresponding MPL-2.0 source and license; it is not endorsed by upstream, Mojang, EA or PopCap.
-The corresponding source and installable binary for 0.6.5 are published together as separate GitHub Release assets. This repository tree is the code snapshot.
+The corresponding source and installable binary for 0.6.6 are published together as separate GitHub Release assets. This repository tree is the code snapshot.
+The MPL-2.0 license applies to covered upstream and port source. It does not grant rights to any EA/PopCap game content or trademarks.

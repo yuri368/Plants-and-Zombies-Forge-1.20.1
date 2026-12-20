@@ -12,7 +12,7 @@ final class GardenRosterRender {
   e.registerLayerDefinition(Renderers.loc("explode_o_nut"),WallNutGeometry::createBodyLayer);
  }
  static void entities(EntityRenderersEvent.RegisterRenderers e){
-  e.registerEntityRenderer(GardenRoster.SPORE.get(),c->new ThrownItemRenderer<>(c,.55f,false));
+  e.registerEntityRenderer(GardenRoster.SPORE.get(),ShotRenderer::new);
   e.registerEntityRenderer(GardenRoster.SEA.get(),c->new Renderers.Renderer(c,"seashroom"){
    @Override public ResourceLocation getTextureLocation(Plantz.Plant p){return ExtraPlants.awake(p)?super.getTextureLocation(p):art("seashroom","seashroom_sleep");}
   });

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "plantz:item/baron_staff_in_hand"
+  }
+}

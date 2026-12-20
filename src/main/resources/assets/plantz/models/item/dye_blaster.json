@@ -1,0 +1,11 @@
+{
+  "parent": "plantz:item/dye_blaster_empty",
+  "overrides": [
+    {
+      "predicate": {
+        "plantz:loaded": 1
+      },
+      "model": "plantz:item/dye_blaster_loaded"
+    }
+  ]
+}

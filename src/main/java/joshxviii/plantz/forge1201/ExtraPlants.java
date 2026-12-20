@@ -38,11 +38,17 @@ final class ExtraPlants {
   if(p.getType()==Plantz.MUSHROOM.get()){
    if(p.getExtraStage()<3400)p.setExtraStage(p.getExtraStage()+1);
    if(!awake(p))return true;
+   if(p.actionTicks==11)p.motion.begin(p,PlantMotion.NORMAL);
    if(--p.actionTicks<=0){SunOrb.award(l,p.position().add(0,.45,0),p.getExtraStage()<3400?1:2);p.actionTicks=1290+l.random.nextInt(31);}
    return true;
   }
   if(p.getType()!=Plantz.POTATO.get())return false;
-  if(p.actionTicks>0){p.actionTicks--;return true;}
+  if(p.actionTicks>0){
+   p.buried(true);
+   if(--p.actionTicks==0){p.buried(false);p.motion.begin(p,PlantMotion.RISE);}
+   return true;
+  }
+  p.buried(false);
   var near=l.getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(.15),v->v.isAlive()&&!(v instanceof Plantz.Plant)&&(v instanceof Enemy||v instanceof Player&&p.owner==null));
   if(near.isEmpty())return true;
   // Radius/damage follow the source. Avoid block destruction and protect owned plants and players.
@@ -54,6 +60,7 @@ final class ExtraPlants {
   p.playSound(net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE,1,1.2f);p.discard();return true;
  }
  static boolean awake(Plantz.Plant p){
+  if(p.level().isClientSide)return !p.asleep();
   return p.caffeinated()||!p.level().isDay()||p.level().getBrightness(LightLayer.SKY,BlockPos.containing(p.getX(),p.getEyeY(),p.getZ()))<7;
  }
 }

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "mailbox_state=inactive,facing=north": {
+      "model": "plantz:block/mailbox/lime_mailbox"
+    },
+    "mailbox_state=inactive,facing=south": {
+      "model": "plantz:block/mailbox/lime_mailbox",
+      "y": 180
+    },
+    "mailbox_state=inactive,facing=east": {
+      "model": "plantz:block/mailbox/lime_mailbox",
+      "y": 90
+    },
+    "mailbox_state=inactive,facing=west": {
+      "model": "plantz:block/mailbox/lime_mailbox",
+      "y": 270
+    },
+    "mailbox_state=has_mail,facing=north": {
+      "model": "plantz:block/mailbox/lime_mailbox_flag"
+    },
+    "mailbox_state=has_mail,facing=south": {
+      "model": "plantz:block/mailbox/lime_mailbox_flag",
+      "y": 180
+    },
+    "mailbox_state=has_mail,facing=east": {
+      "model": "plantz:block/mailbox/lime_mailbox_flag",
+      "y": 90
+    },
+    "mailbox_state=has_mail,facing=west": {
+      "model": "plantz:block/mailbox/lime_mailbox_flag",
+      "y": 270
+    },
+    "mailbox_state=ejecting,facing=north": {
+      "model": "plantz:block/mailbox/lime_mailbox_open"
+    },
+    "mailbox_state=ejecting,facing=south": {
+      "model": "plantz:block/mailbox/lime_mailbox_open",
+      "y": 180
+    },
+    "mailbox_state=ejecting,facing=east": {
+      "model": "plantz:block/mailbox/lime_mailbox_open",
+      "y": 90
+    },
+    "mailbox_state=ejecting,facing=west": {
+      "model": "plantz:block/mailbox/lime_mailbox_open",
+      "y": 270
+    }
+  }
+}

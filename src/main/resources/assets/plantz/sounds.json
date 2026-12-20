@@ -1,0 +1,234 @@
+{
+  "entity.disco_zombie.boogie": {
+    "sounds": [
+      "plantz:entity/zombie/disco_zombie/boogie"
+    ]
+  },
+  "entity.disco_zombie.summon": {
+    "sounds": [
+      "plantz:entity/zombie/disco_zombie/summon"
+    ]
+  },
+  "entity.disco_zombie.ambient": {
+    "sounds": [
+      "plantz:entity/zombie/disco_zombie/ambient1",
+      "plantz:entity/zombie/disco_zombie/ambient2",
+      "plantz:entity/zombie/disco_zombie/ambient3",
+      "plantz:entity/zombie/disco_zombie/ambient4"
+    ]
+  },
+  "entity.projectile.electric_zap": {
+    "sounds": [
+      "plantz:projectile/electric_zap/electric_zap1",
+      "plantz:projectile/electric_zap/electric_zap2",
+      "plantz:projectile/electric_zap/electric_zap3"
+    ]
+  },
+  "engineer_build": {
+    "sounds": [
+      "plantz:entity/zombie/engineer/build1",
+      "plantz:entity/zombie/engineer/build2"
+    ]
+  },
+  "robo_shoot": {
+    "sounds": [
+      "plantz:entity/zombie/robo_zombie/shoot"
+    ]
+  },
+  "robo_ambient": {
+    "sounds": [
+      "plantz:entity/zombie/robo_zombie/ambient1",
+      "plantz:entity/zombie/robo_zombie/ambient2",
+      "plantz:entity/zombie/robo_zombie/ambient3"
+    ]
+  },
+  "robo_hurt": {
+    "sounds": [
+      "plantz:entity/zombie/robo_zombie/hurt1",
+      "plantz:entity/zombie/robo_zombie/hurt2",
+      "plantz:entity/zombie/robo_zombie/hurt3"
+    ]
+  },
+  "robo_death": {
+    "sounds": [
+      "plantz:entity/zombie/robo_zombie/death1",
+      "plantz:entity/zombie/robo_zombie/death2"
+    ]
+  },
+  "dye_shoot": {
+    "sounds": [
+      "plantz:item/dye_blaster/shoot1",
+      "plantz:item/dye_blaster/shoot2",
+      "plantz:item/dye_blaster/shoot3",
+      "plantz:item/dye_blaster/shoot4"
+    ]
+  },
+  "brainz_ambient": {
+    "sounds": [
+      "plantz:entity/zombie/super_brainz/ambient1",
+      "plantz:entity/zombie/super_brainz/ambient2",
+      "plantz:entity/zombie/super_brainz/ambient3"
+    ]
+  },
+  "brainz_hurt": {
+    "sounds": [
+      "plantz:entity/zombie/super_brainz/hurt1",
+      "plantz:entity/zombie/super_brainz/hurt2",
+      "plantz:entity/zombie/super_brainz/hurt3"
+    ]
+  },
+  "brainz_death": {
+    "sounds": [
+      "plantz:entity/zombie/super_brainz/death"
+    ]
+  },
+  "brainz_laser": {
+    "sounds": [
+      "plantz:entity/zombie/super_brainz/lazer1",
+      "plantz:entity/zombie/super_brainz/lazer2",
+      "plantz:entity/zombie/super_brainz/lazer3"
+    ]
+  },
+  "brainz_punch": {
+    "sounds": [
+      "plantz:entity/zombie/super_brainz/punch1",
+      "plantz:entity/zombie/super_brainz/punch2",
+      "plantz:entity/zombie/super_brainz/punch3"
+    ]
+  },
+  "entity.zombie_yeti.ambient": {
+    "sounds": [
+      "plantz:entity/zombie/zombie_yeti/ambient1",
+      "plantz:entity/zombie/zombie_yeti/ambient2",
+      "plantz:entity/zombie/zombie_yeti/ambient3",
+      "plantz:entity/zombie/zombie_yeti/ambient4"
+    ]
+  },
+  "entity.pirate_captain.ambient": {
+    "sounds": [
+      "plantz:entity/zombie/pirate_captain/ambient1",
+      "plantz:entity/zombie/pirate_captain/ambient2",
+      "plantz:entity/zombie/pirate_captain/ambient3"
+    ]
+  },
+  "entity.pirate_captain_ghost.ambient": {
+    "sounds": [
+      "plantz:entity/zombie/pirate_captain_ghost/ambient1",
+      "plantz:entity/zombie/pirate_captain_ghost/ambient2",
+      "plantz:entity/zombie/pirate_captain_ghost/ambient3"
+    ]
+  },
+  "entity.digger_zombie.ambient": {
+    "sounds": [
+      {
+        "name": "plantz:entity/zombie/digger_zombie/ambient1",
+        "volume": 0.8
+      },
+      {
+        "name": "plantz:entity/zombie/digger_zombie/ambient2",
+        "volume": 0.8
+      },
+      {
+        "name": "plantz:entity/zombie/digger_zombie/ambient3",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "plantz.subtitles.entity.digger_zombie.ambient"
+  },
+  "entity.digger_zombie.hurt": {
+    "sounds": [
+      {
+        "name": "plantz:entity/zombie/digger_zombie/hurt1",
+        "volume": 0.9
+      },
+      {
+        "name": "plantz:entity/zombie/digger_zombie/hurt2",
+        "volume": 0.9
+      },
+      {
+        "name": "plantz:entity/zombie/digger_zombie/hurt3",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "plantz.subtitles.entity.digger_zombie.hurt"
+  },
+  "entity.digger_zombie.death": {
+    "sounds": [
+      {
+        "name": "plantz:entity/zombie/digger_zombie/death",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "plantz.subtitles.entity.digger_zombie.death"
+  },
+  "item.balloon.inflate": {
+    "sounds": [
+      {
+        "name": "plantz:item/balloon/inflate1",
+        "volume": 0.4,
+        "pitch": 1.1
+      },
+      {
+        "name": "plantz:item/balloon/inflate2",
+        "volume": 0.4,
+        "pitch": 1.1
+      },
+      {
+        "name": "plantz:item/balloon/inflate3",
+        "volume": 0.4,
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "plantz.subtitles.item.balloon.inflate"
+  },
+  "item.balloon.pop": {
+    "sounds": [
+      {
+        "name": "plantz:item/balloon/pop1",
+        "volume": 1.2,
+        "pitch": 1.0
+      },
+      {
+        "name": "plantz:item/balloon/pop2",
+        "volume": 1.2,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "plantz.subtitles.item.balloon.pop"
+  },
+  "item.dye_blaster": {
+    "sounds": [
+      {
+        "name": "plantz:item/dye_blaster/shoot1",
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "plantz:item/dye_blaster/shoot2",
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "plantz:item/dye_blaster/shoot3",
+        "volume": 1.0,
+        "pitch": 1.0
+      },
+      {
+        "name": "plantz:item/dye_blaster/shoot4",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "plantz.subtitles.item.dye_blaster"
+  },
+  "music_disc.grassy_groove": {
+    "sounds": [
+      {
+        "name": "plantz:music/grassy_groove",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "plantz.subtitles.music_disc.grassy_groove"
+  }
+}

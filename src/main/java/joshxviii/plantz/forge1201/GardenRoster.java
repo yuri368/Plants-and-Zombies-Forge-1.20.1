@@ -102,11 +102,12 @@ final class GardenRoster {
   if(!water(type))return false;
   if(type==SEA.get()){
    if(!ExtraPlants.awake(p))return true;
-   if(p.actionTicks>0){p.actionTicks--;return true;}
-   var target=RosterPlants.hostile(l,p,10,true).stream().min(Comparator.comparingDouble(a->p.distanceToSqr(a))).orElse(null);
-   if(target==null)return true;
+   if(!p.motion.search(p,3))return true;
+   var target=RosterPlants.hostile(l,p,10,true).stream().min(Comparator.comparingDouble(a->p.motion.locked(a)?-1:p.distanceToSqr(a))).orElse(null);
+   if(!p.motion.ready(p,target,3))return true;
    var spore=SPORE.get().create(l);if(spore==null)return true;
-   p.lookAt(target,80,80);spore.setOwner(p);spore.setPos(p.getX(),p.getY(.6),p.getZ());spore.shoot(target.getX()-p.getX(),target.getY(.4)-spore.getY(),target.getZ()-p.getZ(),.72f,0);
+   spore.setOwner(p);spore.setPos(PlantMotion.origin(p,target,.31,.15));
+   spore.shoot(target.getX()-spore.getX(),target.getY(.4)-spore.getY(),target.getZ()-spore.getZ(),.72f,0);
    l.addFreshEntity(spore);p.actionTicks=GardenTiers.delay(p,20);return true;
   }
   int left=p.getExtraStage();
@@ -123,6 +124,7 @@ final class GardenRoster {
    p.kelpTargetMissingTicks=0;
    if(left<=1)endKelpPull(p);else p.setExtraStage(left-1);
    if(p.hurtTime>0)return true;
+   p.motion.aim(p,target);
    Vec3 pull=p.position().add(0,p.getBbHeight()*.5,0).subtract(target.position().add(0,target.getBbHeight()*.5,0));
    double d=pull.lengthSqr();if(d<=1||d>5.75*5.75)return true;
    var v=pull.normalize().scale(Mth.clamp(.35/d,.005,.03));target.setDeltaMovement(target.getDeltaMovement().add(v));target.hurtMarked=true;
@@ -132,7 +134,7 @@ final class GardenRoster {
   if(p.actionTicks>0){p.actionTicks--;return true;}
   var target=l.getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(4.5),a->kelpTarget(p,a)&&p.hasLineOfSight(a)&&p.distanceToSqr(a)<=20.25&&!hasOtherKelpPull(l,p,a)).stream().min(Comparator.comparingDouble(a->p.distanceToSqr(a))).orElse(null);
   if(target==null)return true;
-  p.setTarget(target);
+  p.setTarget(target);p.motion.aim(p,target);
   if(target.hurt(damage(l,p,p),.75f)){
    p.kelpPullTarget=target.getUUID();p.kelpTargetMissingTicks=0;
    p.setExtraStage(KELP_PULL_BASE+p.getRandom().nextInt(KELP_PULL_VARIATION));target.addEffect(new MobEffectInstance(TANGLED.get(),GardenTiers.special(p,80)),p);p.playSound(SoundEvents.GLOW_SQUID_SQUIRT,1,1);}
@@ -153,9 +155,14 @@ final class GardenRoster {
  static DamageSource damage(ServerLevel l,Entity direct,Plantz.Plant p){return new DamageSource(l.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(Plantz.PLANT_DAMAGE),direct,p);}
  static boolean onDeath(Plantz.Plant p,DamageSource cause){
   if(p.getType()!=NUT.get()||cause.getDirectEntity()==null||!(p.level() instanceof ServerLevel l))return false;
+  explode(p,l);
+  return true;
+ }
+ static void explode(Plantz.Plant p,ServerLevel l){
+  if(p.isRemoved())return;
   for(var a:RosterPlants.hostile(l,p,4,false))a.hurt(damage(l,p,p),(float)p.getAttributeValue(Attributes.ATTACK_DAMAGE));
   l.sendParticles(ParticleTypes.EXPLOSION_EMITTER,p.getX(),p.getY(.5),p.getZ(),2,.2,.15,.2,.02);
-  p.playSound(SoundEvents.GENERIC_EXPLODE,4,.7f);p.discard();return true;
+  p.playSound(SoundEvents.GENERIC_EXPLODE,4,.7f);p.discard();
  }
  static final class WaterSpore extends ThrowableItemProjectile {
   WaterSpore(EntityType<? extends WaterSpore> t,Level l){super(t,l);}

@@ -34,7 +34,7 @@ final class HalftimePlants {
   var delta=target.position().subtract(p.position());
   var horiz=new Vec3(delta.x,0,delta.z);
   var vel=horiz.normalize().scale(Math.min(.64,horiz.length()*.085));
-  p.lookAt(target,180,45);p.setDeltaMovement(vel.x,.50,vel.z);p.hasImpulse=true;p.setExtraStage(1);
+  p.motion.begin(p,PlantMotion.NORMAL);p.lookAt(target,180,45);p.setDeltaMovement(vel.x,.50,vel.z);p.hasImpulse=true;p.setExtraStage(1);
   p.playSound(SoundEvents.SLIME_JUMP,1,.8f);
  }
  private static boolean target(Plantz.Plant p,LivingEntity e){

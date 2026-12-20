@@ -1,0 +1,200 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "plantz:item/seed_packet/tier_1"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "plantz:species": 1
+      },
+      "model": "plantz:item/generic_seed_sunflower"
+    },
+    {
+      "predicate": {
+        "plantz:species": 2
+      },
+      "model": "plantz:item/generic_seed_peashooter"
+    },
+    {
+      "predicate": {
+        "plantz:species": 3
+      },
+      "model": "plantz:item/generic_seed_wallnut"
+    },
+    {
+      "predicate": {
+        "plantz:species": 4
+      },
+      "model": "plantz:item/generic_seed_ice_peashooter"
+    },
+    {
+      "predicate": {
+        "plantz:species": 5
+      },
+      "model": "plantz:item/generic_seed_fire_peashooter"
+    },
+    {
+      "predicate": {
+        "plantz:species": 6
+      },
+      "model": "plantz:item/generic_seed_sunshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 7
+      },
+      "model": "plantz:item/generic_seed_potatomine"
+    },
+    {
+      "predicate": {
+        "plantz:species": 8
+      },
+      "model": "plantz:item/generic_seed_cherrybomb"
+    },
+    {
+      "predicate": {
+        "plantz:species": 9
+      },
+      "model": "plantz:item/generic_seed_repeater"
+    },
+    {
+      "predicate": {
+        "plantz:species": 10
+      },
+      "model": "plantz:item/generic_seed_squash"
+    },
+    {
+      "predicate": {
+        "plantz:species": 11
+      },
+      "model": "plantz:item/generic_seed_hypnoshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 12
+      },
+      "model": "plantz:item/generic_seed_electric_peashooter"
+    },
+    {
+      "predicate": {
+        "plantz:species": 13
+      },
+      "model": "plantz:item/seed_packet_iceshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 14
+      },
+      "model": "plantz:item/seed_packet_doomshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 15
+      },
+      "model": "plantz:item/seed_packet_puffshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 16
+      },
+      "model": "plantz:item/seed_packet_scaredyshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 17
+      },
+      "model": "plantz:item/seed_packet_fumeshroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 18
+      },
+      "model": "plantz:item/seed_packet_lightning_reed"
+    },
+    {
+      "predicate": {
+        "plantz:species": 19
+      },
+      "model": "plantz:item/seed_packet_cactus"
+    },
+    {
+      "predicate": {
+        "plantz:species": 20
+      },
+      "model": "plantz:item/seed_packet_cabbagepult"
+    },
+    {
+      "predicate": {
+        "plantz:species": 21
+      },
+      "model": "plantz:item/seed_packet_kernelpult"
+    },
+    {
+      "predicate": {
+        "plantz:species": 22
+      },
+      "model": "plantz:item/seed_packet_melonpult"
+    },
+    {
+      "predicate": {
+        "plantz:species": 23
+      },
+      "model": "plantz:item/seed_packet_winter_melon"
+    },
+    {
+      "predicate": {
+        "plantz:species": 24
+      },
+      "model": "plantz:item/seed_packet_bonkchoy"
+    },
+    {
+      "predicate": {
+        "plantz:species": 25
+      },
+      "model": "plantz:item/seed_packet_chomper"
+    },
+    {
+      "predicate": {
+        "plantz:species": 26
+      },
+      "model": "plantz:item/seed_packet_coffeebean"
+    },
+    {
+      "predicate": {
+        "plantz:species": 27
+      },
+      "model": "plantz:item/seed_packet_grave_buster"
+    },
+    {
+      "predicate": {
+        "plantz:species": 28
+      },
+      "model": "plantz:item/seed_packet_pumpkin"
+    },
+    {
+      "predicate": {
+        "plantz:species": 40
+      },
+      "model": "plantz:item/seed_seashroom"
+    },
+    {
+      "predicate": {
+        "plantz:species": 41
+      },
+      "model": "plantz:item/seed_tanglekelp"
+    },
+    {
+      "predicate": {
+        "plantz:species": 42
+      },
+      "model": "plantz:item/seed_marigold"
+    },
+    {
+      "predicate": {
+        "plantz:species": 43
+      },
+      "model": "plantz:item/seed_explode_o_nut"
+    }
+  ]
+}

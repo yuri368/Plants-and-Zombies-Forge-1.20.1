@@ -113,28 +113,52 @@ final class RosterPlants {
    return true;
   }
   if(k==Kind.BEAN){
-   if(p.actionTicks++<9)return true;
+   
    var sleeping=l.getEntitiesOfClass(Plantz.Plant.class,p.getBoundingBox().inflate(1,2,1),a->night(a)&&!ExtraPlants.awake(a)&&Objects.equals(p.owner,a.owner));
+   if(sleeping.isEmpty()){p.actionTicks=0;p.animation(0,-1);return true;}
+   if(p.action()!=PlantMotion.NORMAL){p.actionTicks=0;p.motion.begin(p,PlantMotion.NORMAL);}
+   if(p.actionTicks++<9)return true;
    sleeping.stream().min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(a->{a.applyCoffee(24000);l.sendParticles(ParticleTypes.HAPPY_VILLAGER,a.getX(),a.getY(0.5),a.getZ(),12,.2,.3,.2,.02);p.discard();});
    return true;
   }
   if(k==Kind.GRAVE){
    var at=Progression.plantGround(p);
-   if(p.owner!=null&&grave(l.getBlockState(at))&&p.actionTicks++>=37){
+   if(p.owner!=null&&grave(l.getBlockState(at))){
+    if(p.action()!=PlantMotion.DIG)p.animation(PlantMotion.DIG,l.getGameTime()-Math.min(p.actionTicks,37));
+    if(++p.actionTicks<37)return true;
     l.destroyBlock(at,false,p);
     var params=new LootParams.Builder(l).withParameter(LootContextParams.ORIGIN,p.position()).create(LootContextParamSets.CHEST);
     l.getServer().getLootData().getLootTable(new ResourceLocation("plantz","chests/gravestone_treasure")).getRandomItems(params).forEach(p::spawnAtLocation);p.discard();
    }return true;
   }
   if(k.night&&!ExtraPlants.awake(p))return true;
-  if(p.actionTicks>0){p.actionTicks--;return true;}
-  if(p.tickCount%3!=0)return true;
-  if(k==Kind.SCAREDY&&!hostile(l,p,3.5,false).isEmpty()){p.setExtraStage(1);return true;}
-  p.setExtraStage(0);
-  var candidates=hostile(l,p,k==Kind.ICE||k==Kind.DOOM?4:k.range,true);if(candidates.isEmpty())return true;
+  if(k==Kind.SCAREDY){
+   if(!hostile(l,p,3.5,false).isEmpty()){
+    p.motion.cancel(p);
+    if(p.getExtraStage()!=1||p.action()!=PlantMotion.HIDE)p.motion.begin(p,PlantMotion.HIDE);
+    p.setExtraStage(1);
+    if(p.actionTicks>0)p.actionTicks--;
+    return true;
+   }
+   if(p.getExtraStage()!=0){p.setExtraStage(0);p.motion.begin(p,PlantMotion.RISE);p.actionTicks=Math.max(12,p.actionTicks);}
+  }
+  int delay=switch(k){
+   case KERNEL,MELON,WINTER,CABBAGE,FUME->12;
+   case ICE->10;
+   case DOOM->18;
+   case CHOMPER->8;
+   case REED,SCAREDY->6;
+   case CHOY->4;
+   case CACTUS->5;
+   default->3;
+  };
+  if(!p.motion.search(p,delay))return true;
+  var candidates=hostile(l,p,k==Kind.ICE||k==Kind.DOOM?4:k.range,true);if(candidates.isEmpty()){p.motion.cancel(p);return true;}
   var order=Comparator.<LivingEntity>comparingDouble(p::distanceToSqr);
-  var mark=(k==Kind.CACTUS?candidates.stream().max(order):candidates.stream().min(order)).orElseThrow();
-  p.lookAt(mark,90,90);p.actionTicks=k.interval;
+  var mark=candidates.stream().filter(p.motion::locked).findFirst().orElseGet(()->
+      (k==Kind.CACTUS?candidates.stream().max(order):candidates.stream().min(order)).orElseThrow());
+  if(!p.motion.ready(p,mark,delay))return true;
+  p.actionTicks=k.interval;
   switch(k){
    case ICE,DOOM -> {
     for(var z:hostile(l,p,k.range,k==Kind.DOOM)){
@@ -160,11 +184,11 @@ final class RosterPlants {
    }
    case CHOMPER -> {
     boolean swallow=mark.getBbWidth()<=1&&mark.getBbHeight()<=2.05&&!(mark instanceof LateZombie z&&z.boss())&&!(mark instanceof AllStar a&&a.giga());
-    if(mark.hurt(l.damageSources().mobAttack(p),swallow?Math.max(160,mark.getHealth()*8):k.damage)&&swallow&&!mark.isAlive())p.actionTicks=700;
+    if(mark.hurt(l.damageSources().mobAttack(p),swallow?Math.max(160,mark.getHealth()*8):k.damage)&&swallow&&!mark.isAlive()){p.actionTicks=700;p.animation(PlantMotion.CHEW,p.started());}
    }
    case CHOY -> {
     mark.hurt(l.damageSources().mobAttack(p),k.damage);
-    if(l.random.nextFloat()<.23f){for(var z:hostile(l,p,2.5,true))if(z!=mark)z.hurt(l.damageSources().mobAttack(p),7);p.actionTicks=50;}
+    if(p.action()==PlantMotion.UPPERCUT){for(var z:hostile(l,p,2.5,true))if(z!=mark)z.hurt(l.damageSources().mobAttack(p),7);p.actionTicks=50;}
    }
    default -> shoot(p,l,k,mark);
   }
@@ -177,11 +201,25 @@ final class RosterPlants {
   Ammo(Item icon,float damage,boolean lob){this.icon=icon;this.damage=damage;this.lob=lob;}
  }
  private static void shoot(Plantz.Plant p,ServerLevel l,Kind k,LivingEntity mark){
-  var a=switch(k){case CABBAGE->Ammo.CAB;case KERNEL->l.random.nextFloat()<.25?Ammo.BUTTER:Ammo.KERNEL;
+  var a=switch(k){case CABBAGE->Ammo.CAB;case KERNEL->p.action()==PlantMotion.BUTTER?Ammo.BUTTER:Ammo.KERNEL;
    case MELON->Ammo.MELON;case WINTER->Ammo.WINTER;case CACTUS->Ammo.NEEDLE;case SCAREDY->Ammo.SCARED;default->Ammo.SPORE;};
   var s=projectiles.get().create(l);if(s==null)return;
-  s.setup(a,p);var diff=mark.position().add(0,mark.getBbHeight()*.55,0).subtract(s.position());
-  if(a.lob){double time=Math.max(9,diff.horizontalDistance()/.65);s.setDeltaMovement(diff.x/time,diff.y/time+.0145*time,diff.z/time);}
+  s.setup(a,p);
+  double height=switch(a){
+   case CAB->1.68;case KERNEL,BUTTER->1.41;case MELON,WINTER->1.27;
+   case SPORE->.16;case SCARED->.35;case NEEDLE->.8;
+  };
+  // Distances match the model payload or the end of the barrel at release.
+  double reach=switch(a){
+   case CAB->1.33;case KERNEL,BUTTER->1.65;case MELON,WINTER->1.12;
+   case SPORE,SCARED->.30;case NEEDLE->.77;
+  };
+  s.setPos(PlantMotion.origin(p,mark,reach,height));
+  var diff=mark.position().add(0,mark.getBbHeight()*.55,0).subtract(s.position());
+  if(a.lob){double time=Math.max(14,Math.ceil(diff.horizontalDistance()/.65));
+   // Vanilla integrates horizontal drag before the next tick, then subtracts gravity.
+   double travel=(1-Math.pow(.99,time))/.01;
+   s.setDeltaMovement(diff.x/travel,(diff.y+3*(time-travel))/travel,diff.z/travel);}
   else s.shoot(diff.x,diff.y,diff.z,1.5f,0);
   l.addFreshEntity(s);p.playSound(SoundEvents.SNOWBALL_THROW,.65f,1.05f);
  }
@@ -191,7 +229,7 @@ final class RosterPlants {
   Shot(EntityType<? extends Shot> t,Level l){super(t,l);}
   @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(AMMO,0);}
   Ammo ammo(){return Ammo.values()[Math.max(0,Math.min(entityData.get(AMMO),Ammo.values().length-1))];}
-  void setup(Ammo a,Plantz.Plant p){entityData.set(AMMO,a.ordinal());setNoGravity(!a.lob);setItem(new ItemStack(a.icon));setOwner(p);setPos(p.getX(),p.getY(.8),p.getZ());}
+  void setup(Ammo a,Plantz.Plant p){entityData.set(AMMO,a.ordinal());setNoGravity(!a.lob);setItem(new ItemStack(a.icon));setOwner(p);}
   @Override protected Item getDefaultItem(){return Items.BEETROOT;}
   @Override protected float getGravity(){return .03f;}
   @Override protected boolean canHitEntity(Entity e){return !(e instanceof Plantz.Plant)&&!(e instanceof LivingEntity a&&CombatEffects.hypnotized(a))&&!seen.contains(e.getUUID())&&super.canHitEntity(e);}

@@ -14,7 +14,7 @@ final class RosterRender {
   });
  }
  static void entities(EntityRenderersEvent.RegisterRenderers e){
-  e.registerEntityRenderer(RosterPlants.projectiles.get(),c->new ThrownItemRenderer<>(c,.65f,false));
+  e.registerEntityRenderer(RosterPlants.projectiles.get(),ShotRenderer::new);
   for(var k:RosterPlants.Kind.values())e.registerEntityRenderer(k.type(),c->new Renderers.Renderer(c,k.id){
    @Override public ResourceLocation getTextureLocation(Plantz.Plant p){
     if(k.night&&!ExtraPlants.awake(p))return new ResourceLocation("plantz","textures/entity/plant/"+k.id+"/"+k.id+"_sleep.png");
