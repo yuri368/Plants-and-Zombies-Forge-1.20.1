@@ -1,6 +1,6 @@
-> 从 [0.6.6 发布页](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/tag/v0.6.6) 下载名称带 Corresponding_Source 的 ZIP 后按以下步骤构建；不要使用 GitHub 自动生成的源码 ZIP。
+> 从 [0.6.7 发布页](https://github.com/yuri368/Plants-and-Zombies-for-Minecraft-1.20.1-Forge/releases/tag/v0.6.7) 下载名称带 Corresponding_Source 的 ZIP 后按以下步骤构建；不要使用 GitHub 自动生成的源码 ZIP。
 
-# 0.6.6 正式版离线重建
+# 0.6.7 离线重建
 
 本包采用 Java 17 编译和 ForgeAutoRenamingTool 重映射。使用完整解压目录，保留“源码”和“验证记录”的相对位置。无需 Gradle Wrapper。build.gradle 等文件保留给开发者，未验证 Gradle 路线。
 
@@ -16,10 +16,10 @@
 将示例路径替换为自己的环境。请保持输出目录在游戏实例之外。
 
 ~~~powershell
-python -X utf8 ".\验证记录\构建辅助\prepare-official-local.py" --jdk "D:\JDK17" --libs "D:\MC\libraries" --tb "D:\deps\TerraBlender-forge-1.20.1-3.0.1.10.jar" --out "D:\build\plantz066"
-Get-FileHash "D:\build\plantz066\result\Plants_and_Zombies_Forge_1.20.1_0.6.6.jar" -Algorithm SHA256
+python -X utf8 ".\验证记录\构建辅助\prepare-official-local.py" --jdk "D:\JDK17" --libs "D:\MC\libraries" --tb "D:\deps\TerraBlender-forge-1.20.1-3.0.1.10.jar" --out "D:\build\plantz067"
+Get-FileHash "D:\build\plantz067\result\Plants_and_Zombies_Forge_1.20.1_0.6.7.jar" -Algorithm SHA256
 ~~~
 
 脚本在新目录生成双向映射，合并并重映射开发类路径，应用 Forge 的 BlockEntitySupplier 访问规则，随后调用 compile-native-recovery.py 编译正式源码，展开模组属性，重映射并检查正式 JAR。请只使用 result 下以 Plants_and_Zombies 开头的文件。不要安装过程中的 named.jar、dev.jar 或 mapped.jar。
 
-本次重建 SHA-256 为 44540339131e5ba5ce5212ad88407961f9d510cdf1e2ecf1a47962f0e5e0ee99。若压缩库或 JDK 不同，容器哈希可能变化，可进一步比较解压后各条目。失败时查看报错指出的阶段日志。更换输出目录再试。
+本次重建 SHA-256 为 b924f2e1c14e177a8b3cceef0eba955e6512d38687e19a8a312dc7afba1eb82a。若压缩库或 JDK 不同，容器哈希可能变化，可进一步比较解压后各条目。失败时查看报错指出的阶段日志。更换输出目录再试。

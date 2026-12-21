@@ -29,6 +29,19 @@ final class FootballRender {
    leftLeg.xRot+=pulse*leg;rightLeg.xRot-=pulse*leg;
    if(charging){body.xRot=.18f;leftArm.xRot=-.85f;rightArm.xRot=-.85f;}
    else{leftArm.xRot+=pulse*leg*.56f;rightArm.xRot-=pulse*leg*.56f;}
+   if(z instanceof FootballImp&&attackTime>0f){
+    // Upstream imp action is two alternating strikes driven by hand swing, not by walking.
+    float swing=Mth.clamp(attackTime,0f,1f);
+    swingArm(leftArm,swing*2f,1f);
+    swingArm(rightArm,swing*2f-1f,-1f);
+   }
+  }
+  private static void swingArm(ModelPart arm,float phase,float side){
+   if(phase<=0f||phase>=1f)return;
+   float stroke=Mth.sin(phase*Mth.PI)*Mth.DEG_TO_RAD;
+   arm.xRot-=30.3611f*stroke;
+   arm.yRot+=side*40.7895f*stroke;
+   arm.zRot-=side*20.9409f*stroke;
   }
  }
  static final class SportRenderer<T extends Zombie> extends MobRenderer<T,SportModel<T>>{

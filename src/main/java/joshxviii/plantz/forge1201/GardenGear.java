@@ -56,9 +56,11 @@ final class GardenGear {
  }
  private static void bodyDefense(LivingAttackEvent event){
   var e=event.getEntity();var item=e.getItemBySlot(EquipmentSlot.CHEST);var s=event.getSource();float damage=event.getAmount();
-  if(e.level().isClientSide||!item.is(COFFIN.get())||damage<=0||s.getSourcePosition()==null||s.is(DamageTypeTags.BYPASSES_SHIELD))return;
-  item.hurtAndBreak(Math.max(1,1+(int)damage),e,p->p.broadcastBreakEvent(EquipmentSlot.CHEST));
-  e.playSound(SoundEvents.SHIELD_BLOCK,.7f,.9f);event.setCanceled(true);
+  if(e.level().isClientSide||damage<=0||s.getSourcePosition()==null||s.is(DamageTypeTags.BYPASSES_SHIELD))return;
+  if(item.is(COFFIN.get())){
+   item.hurtAndBreak(Math.max(1,1+(int)damage),e,p->p.broadcastBreakEvent(EquipmentSlot.CHEST));
+   e.playSound(SoundEvents.SHIELD_BLOCK,.7f,.9f);event.setCanceled(true);
+  }else if(e instanceof Mob mob&&guard(mob,s,damage))event.setCanceled(true);
  }
  static ItemStack shield(Block b){
   var s=new ItemStack(DOOR.get());var key=ForgeRegistries.BLOCKS.getKey(b);
@@ -73,7 +75,7 @@ final class GardenGear {
  static boolean guard(LivingEntity mob,DamageSource damage,float amount){
   var stack=mob.getOffhandItem();
   if(amount<=0||!stack.is(DOOR.get())||damage.is(DamageTypeTags.BYPASSES_SHIELD)||damage.getSourcePosition()==null)return false;
-  var att=damage.getEntity()==null?damage.getSourcePosition():damage.getEntity().position();
+  var att=damage.getSourcePosition();
   var dir=att.subtract(mob.position()).multiply(1,0,1).normalize();
   if(mob.getLookAngle().multiply(1,0,1).normalize().dot(dir)<.01)return false;
   stack.hurtAndBreak(Math.max(1,1+(int)amount),mob,m->m.broadcastBreakEvent(EquipmentSlot.OFFHAND));

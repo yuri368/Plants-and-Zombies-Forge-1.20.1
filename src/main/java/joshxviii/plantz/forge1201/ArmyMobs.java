@@ -112,6 +112,7 @@ final class ArmyMobs {
  }
  static final class Soldier extends Unit{
   private static final EntityDataAccessor<Integer> DYE_COLOR=SynchedEntityData.defineId(Soldier.class,EntityDataSerializers.INT);
+  private int alignedTicks;
   int color(){return entityData.get(DYE_COLOR);}
   Soldier(EntityType<? extends Soldier> t,Level l){super(t,l);xpReward=10;}
   @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(DYE_COLOR,0x7da03b);}
@@ -121,13 +122,27 @@ final class ArmyMobs {
   }
   @Override public void aiStep(){
    super.aiStep();if(!(level() instanceof ServerLevel l)||isNoAi()||!isAlive())return;
-   var t=target(this,18);if(t==null){action(0,0);return;}
-   face(t);double d=distanceTo(t);
-   if(d<6.5){var away=position().subtract(t.position()).multiply(1,0,1).normalize();getNavigation().moveTo(getX()+away.x*3,getY(),getZ()+away.z*3,1);}
-   else if(!canFire(t)||d>14)getNavigation().moveTo(t,1);else stop();
-   if(!canFire(t)){action(0,0);return;}
+   var t=target(this,18);if(t==null){alignedTicks=0;action(0,0);return;}
+   face(t);double d=distanceTo(t);boolean visible=canFire(t);
+   if(d<6.5){
+    // Like upstream alwaysFaceTarget: retreat with negative forward input, not a path facing away.
+    getNavigation().stop();getMoveControl().strafe(-.7f,0);
+   }else if(!visible||d>14)getNavigation().moveTo(t,1);else stop();
+   Vec3 offset=t.position().subtract(position());
+   float aim=offset.horizontalDistanceSqr()<1e-8?getYRot():(float)(Mth.atan2(-offset.x,offset.z)*Mth.RAD_TO_DEG);
+   if(d<6.5||visible){
+    float yaw=Mth.approachDegrees(yBodyRot,aim,30f);
+    setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);
+   }
+   if(!visible){alignedTicks=0;action(0,0);return;}
+   // Let the client interpolate a sharp turn before releasing a fully charged shot.
+   // Stable targets meet this condition during the existing 40-tick wind-up.
+   alignedTicks=Math.abs(Mth.wrapDegrees(yBodyRot-aim))<=20f?Math.min(alignedTicks+1,5):0;
    if(action()==0)action(FIRE_DYE,0);
-   if(nextAge()==40){shoot(l,this,t,Shot.PAINT,color(),1.1f);playSound(DYE.get(),.8f,1f);action(0,0);}
+   if(age()<40)nextAge();
+   if(age()>=40&&alignedTicks==5){
+    shoot(l,this,t,Shot.PAINT,color(),1.1f);playSound(DYE.get(),.8f,1f);action(0,0);
+   }
   }
   @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);n.putInt("ArmySoldierDye",color());}
   @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);if(n.contains("ArmySoldierDye"))entityData.set(DYE_COLOR,n.getInt("ArmySoldierDye"));}
